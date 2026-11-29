@@ -18,7 +18,7 @@ const userSchema = new Schema({
         lowercase: true,
         trim: true
     },
-    fullname: {
+    fullName: {
         type:String,
         required: true,
         trim: true,
@@ -30,7 +30,7 @@ const userSchema = new Schema({
     },
     coverImage: {
         type: String, //cloudinary url
-        required: true
+        required: false
     },
     watchHistory: [
     {
@@ -60,18 +60,18 @@ userSchema.methods.isPasswordCorrect = async function(password){
     return await bcrypt.compare(password, this.password)
 
 }
-
+//ACCESS TOKEN
 userSchema.methods.generateAccessToken = function()
 {
 return jwt.sign({
     _id: this._id,
     email: this.email,
     username: this.username,
-    fullname: this.fullname
+    fullName: this.fullName
 },
  process.env.ACCESS_TOKEN_SECRET,
 {
-    expiresIn: process.env.ACCESS_TOKEN_EXPIRY
+    expiresIn:     process.env.ACCESS_TOKEN_EXPIRES_IN
 }
 
 )
@@ -84,7 +84,7 @@ return jwt.sign({
 }, 
 process.env.REFRESH_TOKEN_SECRET,
 {
-    expiresIn: process.env.REFRESH_TOKEN_EXPIRY
+    expiresIn:     process.env.REFRESH_TOKEN_EXPIRES_IN
 })
 }
 export const User = mongoose.model("User", userSchema)
