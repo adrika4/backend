@@ -273,7 +273,7 @@ const updateAccountDetails = asyncHandler(async(req,res)=>{
     if(!fullName||!email){
         throw new ApiError(400, "All fields are required")
     }
-    User.findByIdAndUpdate(
+    const user = await User.findByIdAndUpdate(
         req.user?._id,
         {
             $set:{
